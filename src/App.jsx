@@ -1,23 +1,25 @@
-import './App.css'
-import Navbar from './components/Navbar';
-import Home from './components/Home';
-import Team from './components/Team';
-import Contact from './components/Contact';
+import { Routes, Route } from 'react-router' 
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Team from './pages/Team'
+import Contact from './pages/Contact'
 
 function App() {
   return (
     <div>
-      <Navbar />
+      <Navbar /> 
       <main>
-        <Home />
-        <Team />
-        <Contact />
+        <Routes> 
+          <Route index element={<Home />} /> 
+          <Route path="team" element={<Team />} /> 
+          <Route path="contact" element={<Contact />} /> 
+        </Routes>
       </main>
-      <footer className="text-center py-4 bg-light">
-        <p className="mb-0 text-muted">&copy; 2026 Fahisa Muhammad Pangetsu. Built with React & Bootstrap.</p>
+      <footer className="text-center py-4 bg-light mt-5">
+        <p className="mb-0 text-muted">&copy; 2026 Fahisa Muhammad Pangetsu. Built with React Router.</p>
       </footer>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
